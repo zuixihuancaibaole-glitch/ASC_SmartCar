@@ -1,0 +1,327 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        12/21/2026  16:18:59  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE main.obj, control.obj, tracking.obj, motor.obj, sensor.obj, key.obj, serial.obj TO car RAMSIZE 
+>> (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  control.obj (CONTROL)
+  tracking.obj (TRACKING)
+  motor.obj (MOTOR)
+  sensor.obj (SENSOR)
+  key.obj (KEY)
+  serial.obj (SERIAL)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  car (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            REG     0008H     0008H     ABSOLUTE     "REG BANK 1"
+            DATA    0010H     0005H     UNIT         ?DT?MOTOR
+            DATA    0015H     0001H     UNIT         ?DT?SERIAL
+            IDATA   0016H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     0008H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+            CODE    000EH     003AH     UNIT         ?PR?TIMER0?MOTOR
+            CODE    0048H     0039H     UNIT         ?PR?REPORT?SERIAL
+            CODE    0081H     001CH     UNIT         ?PR?MAIN?MAIN
+            CODE    009DH     001CH     UNIT         ?PR?MOTOR_INIT?MOTOR
+            CODE    00B9H     0019H     UNIT         ?PR?SERIAL_INIT?SERIAL
+            CODE    00D2H     0014H     UNIT         ?PR?SENSOR_RAW?SENSOR
+            CODE    00E6H     0012H     UNIT         ?PR?MOTOR_STARTTIMER?MOTOR
+            CODE    00F8H     0010H     UNIT         ?PR?SERIAL_TASK?SERIAL
+            CODE    0108H     000DH     UNIT         ?PR?_SENDBYTE?SERIAL
+            CODE    0115H     000CH     UNIT         ?PR?MOTOR_TAKETICK?MOTOR
+            CODE    0121H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   car (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/21/2026  16:18:59  PAGE 2
+
+
+
+?PR?MAIN?MAIN
+  +--> ?PR?MOTOR_INIT?MOTOR
+  +--> ?PR?SERIAL_INIT?SERIAL
+  +--> ?PR?MOTOR_STARTTIMER?MOTOR
+  +--> ?PR?MOTOR_TAKETICK?MOTOR
+  +--> ?PR?SERIAL_TASK?SERIAL
+
+?PR?SERIAL_TASK?SERIAL
+  +--> ?PR?REPORT?SERIAL
+
+?PR?REPORT?SERIAL
+  +--> ?PR?SENSOR_RAW?SENSOR
+  +--> ?PR?_SENDBYTE?SERIAL
+
+
+
+SYMBOL TABLE OF MODULE:  car (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  C:0081H         PUBLIC        main
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  B:0090H.0       PUBLIC        L
+  B:0090H.1       PUBLIC        M
+  B:0090H.2       PUBLIC        R
+  D:00C8H         PUBLIC        T2CON
+  B:00B0H.2       PUBLIC        KEY
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          MAIN
+  C:0081H         LINE#         7
+  C:0081H         LINE#         8
+  C:0081H         LINE#         9
+  C:0084H         LINE#         10
+  C:008CH         LINE#         12
+  C:008FH         LINE#         16
+  C:0092H         LINE#         19
+  C:0092H         LINE#         20
+  C:0098H         LINE#         22
+  C:009BH         LINE#         26
+  C:009BH         LINE#         27
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        CONTROL
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  -------         ENDMOD        CONTROL
+
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/21/2026  16:18:59  PAGE 3
+
+
+  -------         MODULE        TRACKING
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  -------         ENDMOD        TRACKING
+
+  -------         MODULE        MOTOR
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  B:00A8H.7       PUBLIC        EA
+  C:0115H         PUBLIC        Motor_TakeTick
+  C:00E6H         PUBLIC        Motor_StartTimer
+  C:009DH         PUBLIC        Motor_Init
+  D:00A8H         PUBLIC        IE
+  B:00A0H.6       PUBLIC        PA
+  B:00A0H.7       PUBLIC        PB
+  B:00A0H.4       PUBLIC        EN
+  D:0010H         SYMBOL        phase
+  D:0011H         SYMBOL        rightPWM
+  D:0012H         SYMBOL        ready
+  D:00B8H         PUBLIC        IP
+  D:0013H         SYMBOL        leftPWM
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  B:00A8H.1       PUBLIC        ET0
+  B:0088H.5       PUBLIC        TF0
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  C:000EH         PUBLIC        timer0
+  B:0088H.4       PUBLIC        TR0
+  D:00C8H         PUBLIC        T2CON
+  D:0014H         SYMBOL        divider
+  B:00A0H.0       PUBLIC        A1
+  B:00A0H.2       PUBLIC        B1
+  B:00A0H.1       PUBLIC        A2
+  B:00A0H.3       PUBLIC        B2
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          TIMER0
+  C:000EH         LINE#         8
+  C:0015H         LINE#         10
+  C:001CH         LINE#         11
+  C:0027H         LINE#         12
+  C:0034H         LINE#         13
+  C:003DH         LINE#         14
+  C:0040H         LINE#         15
+  C:0043H         LINE#         16
+  C:0043H         LINE#         17
+  -------         ENDPROC       TIMER0
+  -------         PROC          MOTOR_INIT
+  C:009DH         LINE#         19
+  C:009DH         LINE#         20
+  C:009DH         LINE#         21
+  C:009FH         LINE#         22
+  C:00A1H         LINE#         23
+  C:00A5H         LINE#         24
+  C:00A9H         LINE#         25
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/21/2026  16:18:59  PAGE 4
+
+
+  C:00ADH         LINE#         26
+  C:00B8H         LINE#         27
+  -------         ENDPROC       MOTOR_INIT
+  -------         PROC          MOTOR_STARTTIMER
+  C:00E6H         LINE#         29
+  C:00E6H         LINE#         30
+  C:00E6H         LINE#         31
+  C:00E9H         LINE#         32
+  C:00EFH         LINE#         33
+  C:00F7H         LINE#         34
+  -------         ENDPROC       MOTOR_STARTTIMER
+  -------         PROC          MOTOR_TAKETICK
+  C:0115H         LINE#         36
+  C:0115H         LINE#         37
+  C:0115H         LINE#         38
+  C:011BH         LINE#         39
+  C:011EH         LINE#         40
+  C:0120H         LINE#         41
+  -------         ENDPROC       MOTOR_TAKETICK
+  -------         ENDMOD        MOTOR
+
+  -------         MODULE        SENSOR
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  C:00D2H         PUBLIC        Sensor_Raw
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  B:0090H.0       PUBLIC        L
+  B:0090H.1       PUBLIC        M
+  B:0090H.2       PUBLIC        R
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          SENSOR_RAW
+  -------         DO            
+  D:0007H         SYMBOL        v
+  -------         ENDDO         
+  C:00D2H         LINE#         5
+  C:00D2H         LINE#         6
+  C:00D2H         LINE#         7
+  C:00D4H         LINE#         8
+  C:00D9H         LINE#         9
+  C:00DFH         LINE#         10
+  C:00E5H         LINE#         11
+  C:00E5H         LINE#         12
+  -------         ENDPROC       SENSOR_RAW
+  -------         ENDMOD        SENSOR
+
+  -------         MODULE        KEY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00A8H         PUBLIC        IE
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/21/2026  16:18:59  PAGE 5
+
+
+  D:00B8H         PUBLIC        IP
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  -------         ENDMOD        KEY
+
+  -------         MODULE        SERIAL
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:0015H         SYMBOL        period
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  B:0098H.1       PUBLIC        TI
+  C:0048H         SYMBOL        report
+  D:00CBH         PUBLIC        RCAP2H
+  D:00CAH         PUBLIC        RCAP2L
+  D:0099H         PUBLIC        SBUF
+  D:0087H         PUBLIC        PCON
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  C:010DH         SYMBOL        _sendByte
+  D:00CDH         PUBLIC        TH2
+  D:00CCH         PUBLIC        TL2
+  C:00F8H         PUBLIC        Serial_Task
+  C:00B9H         PUBLIC        Serial_Init
+  D:00C8H         PUBLIC        T2CON
+  B:00B0H.2       PUBLIC        KEY
+  B:00A0H.5       PUBLIC        MON
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          L?0010
+  -------         ENDPROC       L?0010
+  -------         PROC          _SENDBYTE
+  D:0007H         SYMBOL        v
+  C:010DH         LINE#         7
+  C:010DH         LINE#         8
+  C:010DH         LINE#         9
+  C:010FH         LINE#         10
+  C:0112H         LINE#         11
+  C:0114H         LINE#         12
+  -------         ENDPROC       _SENDBYTE
+  -------         PROC          REPORT
+  -------         DO            
+  D:0006H         SYMBOL        v
+  -------         ENDDO         
+  C:0048H         LINE#         14
+  C:0048H         LINE#         15
+  C:0048H         LINE#         16
+  C:004DH         LINE#         17
+  C:0051H         LINE#         18
+  C:005CH         LINE#         19
+  C:0062H         LINE#         20
+  C:0066H         LINE#         21
+  C:006BH         LINE#         22
+  C:0077H         LINE#         23
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/21/2026  16:18:59  PAGE 6
+
+
+  C:007CH         LINE#         24
+  -------         ENDPROC       REPORT
+  -------         PROC          SERIAL_INIT
+  C:00B9H         LINE#         27
+  C:00B9H         LINE#         28
+  C:00B9H         LINE#         29
+  C:00BCH         LINE#         30
+  C:00BFH         LINE#         31
+  C:00C2H         LINE#         32
+  C:00C8H         LINE#         33
+  C:00CEH         LINE#         34
+  C:00D1H         LINE#         35
+  -------         ENDPROC       SERIAL_INIT
+  -------         PROC          SERIAL_TASK
+  C:00F8H         LINE#         37
+  C:00F8H         LINE#         38
+  C:00F8H         LINE#         39
+  C:0107H         LINE#         40
+  -------         ENDPROC       SERIAL_TASK
+  -------         ENDMOD        SERIAL
+
+Program Size: data=23.0 xdata=0 code=293
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

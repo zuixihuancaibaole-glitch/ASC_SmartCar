@@ -1,0 +1,65 @@
+C51 COMPILER V9.01   SERIAL                                                                12/21/2026 16:18:59 PAGE 1   
+
+
+C51 COMPILER V9.01, COMPILATION OF MODULE SERIAL
+OBJECT MODULE PLACED IN serial.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE serial.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include "serial.h"
+   2          #include "board.h"
+   3          #include "sensor.h"
+   4          
+   5          #if LAB==0
+   6          #define BAUD2 (65536UL-((FOSC+153600UL)/307200UL))
+   7          static void sendByte(u8 v)
+   8          {
+   9   1          SBUF=v;
+  10   1          while(!TI) {}
+  11   1          TI=0;
+  12   1      }
+  13          static u8 period;
+  14          static void report(void)
+  15          {
+  16   1          u8 v=Sensor_Raw();
+  17   1          MON=KEY;
+  18   1          sendByte('0'+(v>>2));
+  19   1          sendByte('0'+((v>>1)&1));
+  20   1          sendByte('0'+(v&1));
+  21   1          sendByte(' ');
+  22   1          sendByte(KEY?'1':'0');
+  23   1          sendByte('\r');
+  24   1          sendByte('\n');
+  25   1      }
+  26          
+  27          void Serial_Init(void)
+  28          {
+  29   1          period=0;
+  30   1          PCON &= 0x7f;
+  31   1          SCON=0x50;
+  32   1          RCAP2H=TH2=(u8)(BAUD2>>8);
+  33   1          RCAP2L=TL2=(u8)BAUD2;
+  34   1          T2CON=0x34;
+  35   1      }
+  36          
+  37          void Serial_Task(void)
+  38          {
+  39   1          if(++period>=20) {period=0; report();}
+  40   1      }
+  41          
+  42          #endif
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    111    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      1    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

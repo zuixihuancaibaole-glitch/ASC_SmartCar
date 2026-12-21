@@ -1,0 +1,65 @@
+C51 COMPILER V9.01   TRACKING                                                              12/21/2026 16:18:59 PAGE 1   
+
+
+C51 COMPILER V9.01, COMPILATION OF MODULE TRACKING
+OBJECT MODULE PLACED IN tracking.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE tracking.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include "tracking.h"
+   2          #include "motor.h"
+   3          
+   4          #if LAB==3
+              static signed char side;
+              static u8 uncertain;
+              
+              void Tracking_Reset(void)
+              {
+                  side=0;
+                  uncertain=0;
+              }
+              
+              /* LMR: 100/110 left, 010 straight, 011/001 right.
+                 000 lost, 101 split, 111 wide. Return 0 to request a stop. */
+              u8 Tracking_Step(u8 v)
+              {
+                  signed char e;
+                  if(v==0 || v==5 || v==7) {
+                      ++uncertain;
+                      if(v==0) {
+                          if(!side || uncertain>12) return 0;
+                          else Motor_Drive(BASE-1+side*TURN,BASE-1+TRIM-side*TURN);
+                      } else if(uncertain>(v==7?40:6)) return 0;
+                      else Motor_Drive(BASE-1,BASE-1+TRIM);
+                      return 1;
+                  }
+                  uncertain=0;
+                  switch(v) {
+                      case 4: e=-2; break;
+                      case 6: e=-1; break;
+                      case 3: e=1; break;
+                      case 1: e=2; break;
+                      default:e=0; break;
+                  }
+                  if(e) side=(e<0)?-1:1;
+                  else side=0;
+                  Motor_Drive(BASE+TURN*e,BASE+TRIM-TURN*e);
+                  return 1;
+              }
+              
+              #endif
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

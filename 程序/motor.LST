@@ -1,0 +1,87 @@
+C51 COMPILER V9.01   MOTOR                                                                 12/21/2026 16:18:59 PAGE 1   
+
+
+C51 COMPILER V9.01, COMPILATION OF MODULE MOTOR
+OBJECT MODULE PLACED IN motor.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE motor.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include "motor.h"
+   2          #include "board.h"
+   3          
+   4          #define RELOAD (256UL-((FOSC+24000UL)/48000UL))
+   5          static volatile u8 leftPWM,rightPWM,ready;
+   6          static u8 phase,divider;
+   7          
+   8          void timer0(void) interrupt 1 using 1
+   9          {
+  10   1          phase=(phase+1)&15;
+  11   1          PA=(phase<leftPWM);
+  12   1          PB=(phase<rightPWM);
+  13   1          if(++divider>=20) {
+  14   2              divider=0;
+  15   2              ready=1;
+  16   2          }
+  17   1      }
+  18          
+  19          void Motor_Init(void)
+  20          {
+  21   1          EN=0;
+  22   1          EA=0;
+  23   1          PA=0; PB=0;
+  24   1          A1=!REV_L; A2=REV_L;
+  25   1          B1=!REV_R; B2=REV_R;
+  26   1          leftPWM=rightPWM=ready=phase=divider=0;
+  27   1      }
+  28          
+  29          void Motor_StartTimer(void)
+  30          {
+  31   1          TMOD=0x02;
+  32   1          TH0=TL0=(u8)RELOAD;
+  33   1          TF0=0; ET0=1; EA=1; TR0=1;
+  34   1      }
+  35          
+  36          u8 Motor_TakeTick(void)
+  37          {
+  38   1          if(!ready) return 0;
+  39   1          ready=0;
+  40   1          return 1;
+  41   1      }
+  42          
+  43          #if LAB!=0
+              void Motor_Stop(void)
+              {
+                  EN=0;
+                  leftPWM=rightPWM=0;
+              }
+              
+              static u8 clip(int x)
+              {
+                  if(x<0) return 0;
+                  if(x>16) return 16;
+                  return (u8)x;
+              }
+C51 COMPILER V9.01   MOTOR                                                                 12/21/2026 16:18:59 PAGE 2   
+
+              void Motor_Drive(int a,int b)
+              {
+                  leftPWM=clip(a);
+                  rightPWM=clip(b);
+                  EN=1;
+              }
+              #endif
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    116    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      5    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

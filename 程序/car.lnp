@@ -1,0 +1,9 @@
+"main.obj",
+"control.obj",
+"tracking.obj",
+"motor.obj",
+"sensor.obj",
+"key.obj",
+"serial.obj" 
+TO "car" 
+RAMSIZE(256) 

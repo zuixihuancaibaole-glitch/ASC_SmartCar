@@ -1,0 +1,37 @@
+C51 COMPILER V9.01   SENSOR                                                                12/21/2026 16:18:59 PAGE 1   
+
+
+C51 COMPILER V9.01, COMPILATION OF MODULE SENSOR
+OBJECT MODULE PLACED IN sensor.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE sensor.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include "sensor.h"
+   2          #include "board.h"
+   3          
+   4          #if LAB==0 || LAB==3
+   5          u8 Sensor_Raw(void)
+   6          {
+   7   1          u8 v=0;
+   8   1          if(L) v|=4;
+   9   1          if(M) v|=2;
+  10   1          if(R) v|=1;
+  11   1          return v;
+  12   1      }
+  13          
+  14          #endif
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     20    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
