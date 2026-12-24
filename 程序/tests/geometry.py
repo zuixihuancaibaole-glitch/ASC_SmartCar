@@ -11,8 +11,8 @@ from replay import compiled
 
 PROJECT = Path(__file__).resolve().parents[1]
 DT = 230 / 921600 * 20  # 11.0592 MHz、12T，每 20 次中断做一次控制
-TRACK = 219.0          # B4 数字模型的左右轮中心距，单位为毫米
-LEAD = 100.0           # 探头中心在轮轴之前
+TRACK = 219.0          # 新 PETG 数字模型的左右轮中心距，单位为毫米
+LEAD = 84.0            # 新 PETG 模型电机座前移 16 后的探头前伸，待实物复核
 PITCH = 16.0           # 相邻探头中心距
 HALF_WIDTH = 9.0       # 18 毫米黑带的一半
 
